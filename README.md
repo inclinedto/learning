@@ -1,6 +1,12 @@
 # AI Infra 与后训练：一年学习清单（2026-12 至 2027-12）
 
 https://bojieli.github.io/ai-infra-book/
+如果没有现成空闲 GPU，去 AutoDL / 算力云 按小时租一张 RTX 4090（24G，约 2 块钱/小时），拉个 Qwen2.5-7B-Instruct 或 Qwen3-8B，亲手跑下面 4 个“破除虚幻感”的实验：
+
+验证 Roofline（白嫖并发）： 分别用并发 1、16、64 压测，对比 单人吐字速度（TPOT） 和 整机总吞吐（Throughput） —— 你会亲眼看到总吞吐暴涨几十倍，而且拿你昨天学的 16 GB ÷ 4090 带宽(1008 GB/s) ≈ 16 ms 去对照并发 1 的实测延迟，自己算的数居然真能预测真实显卡！
+验证 Prefix Caching（vLLM vs SGLang）： 构造一段 4000 字相同长 Prompt（模拟 RAG / Agent 系统提示词），分别对比关缓存 / 开 vLLM APC / 换 SGLang，亲眼看首字延迟 TTFT 暴降好几倍。
+亲手把 KV Cache 压爆一次： 故意把 --gpu-memory-utilization 调低（比如 0.65）再打高并发，亲眼在终端日志里看到 KV cache usage 飙到 100%、触发 Preemption（请求抢占/重算）、延迟原地爆炸的真实画面。
+量化实测（BF16 vs AWQ INT4 / FP8）： 同一张卡跑原版 vs 量化版，直接敲 nvidia-smi 看显存砍半、吐字速度肉眼提速。
 
 ## 总体安排
 
