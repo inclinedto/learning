@@ -1,5 +1,8 @@
 # AI Infra 与后训练：一年学习清单（2026-12 至 2027-12）
 
+> [!NOTE]
+> 2026-12 起主线改为 CAD2Sim 和 sim2real，当前计划见 [plan-cad2sim.md](plan-cad2sim.md)。下面的 Infra 清单保留作参考。
+
 https://bojieli.github.io/ai-infra-book/
 如果没有现成空闲 GPU，去 AutoDL / 算力云 按小时租一张 RTX 4090（24G，约 2 块钱/小时），拉个 Qwen2.5-7B-Instruct 或 Qwen3-8B，亲手跑下面 4 个“破除虚幻感”的实验：
 
@@ -12,7 +15,7 @@ https://bojieli.github.io/ai-infra-book/
 
 - **两条线并行**：推理与系统（Infra）约占六成时间，后训练与强化学习约占四成。两条线最后汇到同一个作品上：用强化学习训练一个生成 CAD 代码的小模型，再把训练和部署的性能做上去。
 - **时间预算**：工作日每天 1～1.5 小时，看课、读文章、做小练习；周末 3～4 小时，写项目。每周约 10 小时，全年约 450～500 小时。
-- **第一季度放轻**：引望二期按周计划要做到 2027-04-15，这段时间工作忙，第一季度的量已经压过。
+- **第一季度放轻**：这段时间工作忙，第一季度的量已经压过。
 - **显卡**：本机没有合适的 N 卡时，租云端 4090（比如 AutoDL），按小时计费，价格以平台实时报价为准。全年预计用几百个小时，学 CUDA 和跑小模型够用。
 - **C++ 起点**：The Cherno 的 C++ 系列第 1～93 集已学完。OpenGL 那 31 集做 Infra 用不上，可以跳过；以后做 CAD 渲染时再回来看。缺的部分在阶段 0 补。
 
@@ -154,7 +157,7 @@ Cherno 的课把语言讲得很扎实，但做 Infra 还缺四块：构建系统
 - **分布式**：张量并行、流水线并行、专家并行，NCCL 通信。用两张卡跑一次 TP=2 的 vLLM，对比单卡。
   - [The Ultra-Scale Playbook](https://huggingface.co/spaces/nanotron/ultrascale-playbook)、[斯坦福 CS336](https://stanford-cs336.github.io/spring2025/)（挑 GPU、并行、显存那几讲）
   - [vLLM 源码解析（B 站搜索）](https://search.bilibili.com/all?keyword=vLLM%20源码解析)、[SGLang RadixAttention（B 站搜索）](https://search.bilibili.com/all?keyword=SGLang%20RadixAttention)
-- **第一个开源 PR**：从文档、测试或小 bug 修起，目标仓库选 vllm、sglang、verl 或 [vllm-ascend](https://github.com/vllm-project/vllm-ascend)。vllm-ascend 和你的交付环境（昇腾上跑 vLLM 和 Qwen3）对得上，工作里碰到的问题可以直接变成 PR。
+- **第一个开源 PR**：从文档、测试或小 bug 修起，目标仓库选 vllm、sglang、verl 或 [vllm-ascend](https://github.com/vllm-project/vllm-ascend)。vllm-ascend 面向国产 NPU 上的 vLLM 部署，适合从小问题修起。
 
 ### 后训练与强化学习：项目 v2，两条线在这里汇合
 
@@ -177,7 +180,7 @@ Cherno 的课把语言讲得很扎实，但做 Infra 还缺四块：构建系统
 **Infra 方向从下面三个里选一个深挖**
 - 算子：给项目写一个融合算子，可以参考 [Liger-Kernel](https://github.com/linkedin/Liger-Kernel) 的做法，争取贡献到开源。
 - 推理系统：做一次 Prefill 和 Decode 分离部署或投机解码的实验，给出完整的数据。
-- 昇腾适配：结合工作，在 vllm-ascend 上做性能分析和优化。
+- 昇腾适配：在 vllm-ascend 上做性能分析和优化。
 
 **后训练收口**
 - 把 CAD 强化学习项目整理成技术报告，发到 Hugging Face（模型卡片加在线演示）。条件允许的话投一篇 workshop。
